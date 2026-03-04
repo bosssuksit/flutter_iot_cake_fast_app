@@ -15,7 +15,7 @@ class _SplashScreenUiState extends State<SplashScreenUi> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => CakShoopListUi(),
+          builder: (context) => CakShopListUi(),
         ),
       );
     });

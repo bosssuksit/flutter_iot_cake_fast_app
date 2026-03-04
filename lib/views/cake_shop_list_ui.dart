@@ -1,15 +1,17 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_iot_cake_fast_app/models/cake_shop.dart';
+import 'package:flutter_iot_cake_fast_app/views/cake_shop_detail_ui.dart';
+
  
-class CakShoopListUi extends StatefulWidget {
-  const CakShoopListUi({super.key});
+class CakShopListUi extends StatefulWidget {
+  const CakShopListUi({super.key});
  
   @override
-  State<CakShoopListUi> createState() => _CakShoopListUiState();
+  State<CakShopListUi> createState() => _CakShopListUiState();
 }
  
-class _CakShoopListUiState extends State<CakShoopListUi> {
+class _CakShopListUiState extends State<CakShopListUi> {
   //สร้างตัวแปรเก็บรูปที่จะเอาไปแสดงที่ CarouselSlider
   List<String> imgCakeShop = [
     'assets/images/ck01.png',
@@ -136,7 +138,7 @@ class _CakShoopListUiState extends State<CakShoopListUi> {
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 255, 0, 0),
         title: Text(
-          'สายด่วนกินเค้ก',
+          'บ้านขนมหวาน',
           style: TextStyle(
             color: Colors.white,
           ),
@@ -178,7 +180,16 @@ class _CakShoopListUiState extends State<CakShoopListUi> {
                 },
                 itemBuilder: (context, index) {
                   return ListTile(
-                    onTap: (){},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CakeShopDetailUi(
+                            cakeShopDetail: cakeShops[index],
+                          ),
+                        ),
+                      );
+                    },
                     leading: ClipRRect(
                       borderRadius: BorderRadius.circular(5),
                       child: Image.asset(
